@@ -8,7 +8,7 @@ export default class LoginPage {
     readonly submitButton: Locator;
     readonly logoutButton: Locator;
     readonly successMessage: Locator;
-
+  //locator defined in constructor
     constructor(page: Page) {
         this.page = page;
 
@@ -41,7 +41,7 @@ export default class LoginPage {
     // Verify success text
     async verifySuccessMessage() {
         await expect(this.successMessage)
-            .toContainText(/Congratulations|successfully logged in/i);
+            .toContainText(/Congratulations/);
     }
 
     // Verify Log out button

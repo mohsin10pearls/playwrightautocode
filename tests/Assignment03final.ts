@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
-import LoginPage from './Pages1/login1';
+import LoginPage from './Pages1/Assignment03final';
 
-test("Login Test", async ({ page }) => {
+test("Login Test using Page Object Model", async ({ page }) => {
 
     await page.goto(
         "https://practicetestautomation.com/practice-test-login/"
@@ -19,6 +19,6 @@ test("Login Test", async ({ page }) => {
 
     await loginPage.verifySuccessMessage();
 
-    await loginPage.verifyLogoutButton;
+    await loginPage.verifyLogoutButton();
     
 });
