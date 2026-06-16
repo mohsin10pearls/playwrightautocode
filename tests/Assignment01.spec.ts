@@ -1,18 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
 
-  // Expect a title "to contain" a substring.
+test('Verify user can open Playwright website', async ({ page }) => {
+
+  // Navigate to website
+  await page.goto('https://playwright.dev');
+  // Verify page title
   await expect(page).toHaveTitle(/Playwright/);
-});
+  // Verify Get Started button is visible
+  await expect(
+    page.getByRole('link', { name: 'Get started' })
+  ).toBeVisible();
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
