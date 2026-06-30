@@ -10,11 +10,14 @@ test.describe('Login', () => {
       
         const loginPage = new LoginPage(page);
 
-        await loginPage.enterUsername('student');
-        await loginPage.enterPassword('Password123');
+        await loginPage.enterUsername(process.env.USERNAME || 'student');
+        await loginPage.enterPassword(process.env.PASSWORD || 'Password123');
+
         await loginPage.clickSubmit();
 
-        await page.waitForURL(/logged-in-successfully/, { timeout: 10000 });
+        await expect(page).toHaveURL(/logged-in-successfully/, { timeout: 60000 });
+        await expect(page.locator('text=Congratulations')).toBeVisible();
     });
 
 });
+
