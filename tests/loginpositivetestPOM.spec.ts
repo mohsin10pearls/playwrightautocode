@@ -15,9 +15,9 @@ test.describe('Login', () => {
 
         await loginPage.clickSubmit();
 
-        await expect(page).toHaveURL(/logged-in-successfully/, { timeout: 60000 });
+        await expect(page).toHaveURL('https://practicetestautomation.com/practice-test-login/', { timeout: 60000 });
         await expect(page.locator('text=Congratulations')).toBeVisible();
     });
 
-});
+})
 
